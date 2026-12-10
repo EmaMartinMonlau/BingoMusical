@@ -1,0 +1,6 @@
+- git version: 2.50.1
+- Docker version: Docker version 29.4.3, build 055a478
+- Docker compose version: Docker Compose version v5.1.3
+- node version: v26.13.1
+- npm version: 11.20.0
+- uname -m: arm 64
