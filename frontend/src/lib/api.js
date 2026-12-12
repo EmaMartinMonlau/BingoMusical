@@ -1,16 +1,35 @@
+export async function api(ruta, opciones = {}) {
 
-export async function obtenerCatalogo() {
+    let respuesta;
 
-    const respuesta = await fetch('/api/catalogo.php');
-
-    const resultado = await respuesta.json();
-
-    if (!respuesta.ok || !resultado.ok) {
-        throw new Error(
-            resultado.error?.message || 'Error al obtener el catálogo'
-        );
+    try {
+        respuesta = await fetch(ruta, {
+            ...opciones,
+            credentials: 'same-origin'
+        });
+    } catch {
+        throw new Error('No hay conexión con PHP');
     }
 
-    return resultado.data;
-}
+    let json;
 
+    try {
+        json = await respuesta.json();
+    } catch {
+        throw new Error('PHP no devolvió JSON válido');
+    }
+
+    if (!respuesta.ok || json?.ok !== true) {
+
+        const error = new Error(
+            json?.error?.message ?? `HTTP ${respuesta.status}`
+        );
+
+        error.status = respuesta.status;
+        error.code = json?.error?.code;
+
+        throw error;
+    }
+
+    return json.data;
+}
