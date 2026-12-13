@@ -18,12 +18,10 @@ const EMOCIONES = [
 ];
 
 const TEMAS = [
-    'videojuegos' => 'Videojuegos',
-    'cine'        => 'Cine y series',
-    'anime'       => 'Anime',
-    'pop'         => 'Pop',
-    'electronica' => 'Electrónica',
-    'clasicos'    => 'Clásicos',
+    'pop_internacional' => 'Pop internacional',
+    'pop_latino'        => 'Pop latino',
+    'urbano_latino'     => 'Urbano latino',
+    'baladas'           => 'Baladas',
 ];
 
 function es_emocion_valida(mixed $valor): bool
@@ -35,3 +33,4 @@ function es_tema_valido(mixed $valor): bool
 {
     return is_string($valor) && array_key_exists($valor, TEMAS);
 }
+

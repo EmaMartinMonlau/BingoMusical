@@ -14,10 +14,8 @@ export const emociones = [
 ];
 
 export const temas = [
-    { id: 'videojuegos', nombre: 'Videojuegos' },
-    { id: 'cine', nombre: 'Cine y series' },
-    { id: 'anime', nombre: 'Anime' },
-    { id: 'pop', nombre: 'Pop' },
-    { id: 'electronica', nombre: 'Electrónica' },
-    { id: 'clasicos', nombre: 'Clásicos' }
+    { id: 'pop_internacional', nombre: 'Pop internacional' },
+    { id: 'pop_latino', nombre: 'Pop latino' },
+    { id: 'urbano_latino', nombre: 'Urbano latino' },
+    { id: 'baladas', nombre: 'Baladas' }
 ];
