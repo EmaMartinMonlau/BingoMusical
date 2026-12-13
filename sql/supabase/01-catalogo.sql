@@ -8,12 +8,10 @@ CREATE TABLE IF NOT EXISTS public.canciones (
 
     theme_slug    text NOT NULL CHECK (
         theme_slug IN (
-            'videojuegos',
-            'cine',
-            'anime',
-            'pop',
-            'electronica',
-            'clasicos'
+            'pop_internacional',
+            'pop_latino',
+            'urbano_latino',
+            'baladas'
         )
     ),
 
@@ -36,3 +34,13 @@ CREATE TABLE IF NOT EXISTS public.canciones (
 
     active        boolean NOT NULL DEFAULT true
 );
+
+ALTER TABLE public.canciones ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Lectura publica de canciones activas" ON public.canciones;
+
+CREATE POLICY "Lectura publica de canciones activas"
+    ON public.canciones
+    FOR SELECT
+    TO anon, authenticated
+    USING (active = true);

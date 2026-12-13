@@ -36,8 +36,6 @@ function obtenerCancionesSupabase(): array
     $errorCurl = curl_error($curl);
     $codigoHttp = curl_getinfo($curl, CURLINFO_HTTP_CODE);
 
-    curl_close($curl);
-
     if ($respuesta === false) {
         error_log('[supabase] ' . $errorCurl);
 
