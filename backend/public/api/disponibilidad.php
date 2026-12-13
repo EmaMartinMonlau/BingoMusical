@@ -4,48 +4,41 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../lib/bootstrap.php';
 
 ejecutar_api(function (): void {
-
-    // 1. Comprobamos que la petición sea POST.
+    // 1. Solo admite POST.
     exigir_metodo('POST');
 
-    // 2. Leemos el JSON recibido.
+    // 2. Leemos y validamos los filtros (simple o mix, emociones y temas).
     $entrada = leer_json();
+    $filtros = validar_filtros_partida($entrada);
 
-    // 3. Validamos la emoción.
-    $emocion = $entrada['emotion'] ?? null;
+    // 3. Consultamos el catálogo real (no escribe datos en BD).
+    $catalogo = obtenerCancionesSupabase();
 
-    if (!es_emocion_valida($emocion)) {
+    // 4. Evaluamos disponibilidad real según las reglas del juego.
+    $evaluacion = evaluar_disponibilidad(
+        $catalogo,
+        $filtros['modo'],
+        $filtros['emociones'],
+        $filtros['temas']
+    );
+
+    if (!$evaluacion['disponible']) {
         throw new ErrorApi(
             422,
-            'invalid_emotion',
-            'La emoción seleccionada no es válida'
+            'insufficient_songs',
+            $evaluacion['motivo'] ?? 'No hay canciones suficientes para esta selección'
         );
     }
 
-    // 4. Validamos los temas.
-    $temas = $entrada['themes'] ?? [];
-
-    if (!is_array($temas) || !array_is_list($temas)) {
-        throw new ErrorApi(
-            422,
-            'invalid_themes',
-            'Los temas deben ser una lista'
-        );
-    }
-
-    foreach ($temas as $tema) {
-        if (!es_tema_valido($tema)) {
-            throw new ErrorApi(
-                422,
-                'invalid_themes',
-                'Uno de los temas no es válido'
-            );
-        }
-    }
-
-    // 5. Respondemos correctamente.
+    // 5. Respondemos manteniendo compatibilidad con ambos contratos (simple y mix).
     responder_json([
-        'emotion' => $emocion,
-        'themes' => array_values(array_unique($temas))
+        'modo' => $filtros['modo'],
+        'emociones' => $filtros['emociones'],
+        'temas' => $filtros['temas'],
+        'emotion' => $filtros['emociones'][0],
+        'themes' => $filtros['temas'],
+        'disponible' => true,
+        'total_elegibles' => $evaluacion['total_elegibles'],
+        'detalle' => $evaluacion['detalle'],
     ]);
 });
