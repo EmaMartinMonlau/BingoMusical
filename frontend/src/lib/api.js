@@ -32,4 +32,15 @@ export async function api(ruta, opciones = {}) {
     }
 
     return json.data;
+
+}
+
+export async function postJson(ruta, datos) {
+    return api(ruta, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(datos)
+    });
 }

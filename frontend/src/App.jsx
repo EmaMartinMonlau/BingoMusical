@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { api } from './lib/api.js';
 import Carton from './components/Carton.jsx';
+import SelectorEmocion from './components/SelectorEmocion.jsx';
 import './App.css';
 
 export default function App() {
@@ -35,6 +36,8 @@ export default function App() {
         <main className="contenedor">
 
             <h1>🎵 Bingo musical</h1>
+
+            <SelectorEmocion />
 
             {cargando && (
                 <p role="status">Cargando canciones...</p>
