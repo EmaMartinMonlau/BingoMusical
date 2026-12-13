@@ -13,3 +13,4 @@ require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/supabase.php';
 require_once __DIR__ . '/juego.php';
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/partidas.php';
